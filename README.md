@@ -1,4 +1,7 @@
 # 3a.CREATION FOR ECHO CLIENT AND ECHO SERVER USING TCP SOCKETS
+## Developed By: Harsath S
+## Reg No: 212225230096
+
 # AIM
 To write a python program for creating Echo Client and Echo Server using TCP
 Sockets Links.
@@ -9,38 +12,61 @@ Sockets Links.
  server .
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
-CLient
+### Server.py
+```py
+import socket
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(5)
+
+print("Echo Server waiting for client...")
+
+c, addr = s.accept()
+print("Client connected:", addr)
+
+while True:
+    data = c.recv(1024).decode()
+
+    if not data:
+        break
+
+    print("Received from client:", data)
+
+    c.send(data.encode())
+
+c.close()
+s.close()
 ```
+### Client.py
+```py
 import socket
 
 s = socket.socket()
 s.connect(('localhost', 8000))
 
+print("Connected to Echo Server")
+
 while True:
-    ip = input("Enter the website you want to ping (or type 'exit' to quit): ")
-    s.send(ip.encode('utf-8'))
-    if ip.lower() == 'exit':
+    msg = input("Enter a message: ")
+
+    if msg.lower() == "exit":
         break
-    print(s.recv(4096).decode('utf-8'))
+
+    s.send(msg.encode())
+
+    data = s.recv(1024).decode()
+
+    print("Echo from server:", data)
 
 s.close()
 ```
-Server
-```
-import socket
-s=socket.socket()
-s.connect(('localhost', 8001))
-while True:
-    msg=input("Client > ")
-    s.send(msg.encode())
-    if msg=="exit":
-        print("Disconnected")
-        break
-    print("Echo of Server >", s.recv(1024).decode())
-s.close()
-```
+
 ## OUPUT
-![alt text](<Screenshot 2026-02-13 213216.png>)
+<img width="1902" height="963" alt="image" src="https://github.com/user-attachments/assets/1da0a85f-f467-487a-9721-ed543da8f5ea" />
+
+
+
 ## RESULT
 Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
 was successfully created and executed.
