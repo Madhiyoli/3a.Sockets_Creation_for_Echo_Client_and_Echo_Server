@@ -1,6 +1,6 @@
 # 3a.CREATION FOR ECHO CLIENT AND ECHO SERVER USING TCP SOCKETS
-## Developed By: Harsath S
-## Reg No: 212225230096
+## Developed By: Madhiyoli.C
+## Reg No: 212225230157
 
 # AIM
 To write a python program for creating Echo Client and Echo Server using TCP
